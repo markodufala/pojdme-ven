@@ -71,9 +71,9 @@ body>div>div [style*="white-space: nowrap"]{white-space:normal!important;min-wid
 /* Mobil a aplikace na ploše: celá obrazovka bez rámu, obsah mimo výřez a spodní lištu telefonu */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 @media (max-width:500px),(display-mode:standalone){
-  html,body{height:100%;overflow:hidden}
+  html,body{height:100vh;height:var(--vyska,100dvh);overflow:hidden}
   body{display:block;padding:0;background:#f6f1e7}
-  body>div{width:100%!important;height:100%!important;border-radius:0;box-shadow:none;background:#f6f1e7}
+  body>div{width:100%!important;height:100vh!important;height:var(--vyska,100dvh)!important;border-radius:0;box-shadow:none;background:#f6f1e7}
   body>div>div{position:absolute!important;top:var(--st)!important;bottom:0!important;left:var(--sl)!important;right:var(--sr)!important;width:auto!important;height:auto!important}
   #hint{display:none}
   /* lišty a spodní okna končí nad spodní lištou telefonu */
@@ -86,3 +86,6 @@ body>div>div [style*="white-space: nowrap"]{white-space:normal!important;min-wid
   [data-pencil-name="Zobrazit vycházky"]{padding:0 8px!important}
   [data-pencil-name="Zobrazit vycházky"]>*{text-align:center!important}
 }
+
+/* iPhone z plochy: hodiny a baterie jsou bílé, proto mají pod sebou zelený pruh */
+.z-plochy body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#1f6b4f;z-index:100}

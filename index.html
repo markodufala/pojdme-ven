@@ -17,13 +17,26 @@
     <meta name="theme-color" content="#f6f1e7" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Pojďme ven" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="ikony/apple-touch-icon.png" />
     <title>Pojďme ven – klikací prototyp</title>
-    <link rel="stylesheet" href="prototyp.css" />
+    <link rel="stylesheet" href="prototyp.css?v=2" />
+    <script>
+      /* iPhone, spuštění z plochy: iOS hlásí špatnou výšku okna, proto se bere výška displeje */
+      if (navigator.standalone === true) {
+        var vyska = function () {
+          var naSirku = matchMedia('(orientation:landscape)').matches;
+          var a = Math.max(screen.width, screen.height), b = Math.min(screen.width, screen.height);
+          document.documentElement.style.setProperty('--vyska', (naSirku ? b : a) + 'px');
+        };
+        document.documentElement.classList.add('z-plochy');
+        vyska();
+        addEventListener('resize', vyska);
+      }
+    </script>
   </head>
   <body>
     <div style="height: 5443px; position: relative; width: 4440px">
