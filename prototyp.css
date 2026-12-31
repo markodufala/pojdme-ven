@@ -1,0 +1,88 @@
+/* Klikací prototyp Pojďme ven – vzhled rámu telefonu a stavů.
+   Obrazovky jsou export z pen.dev, tady se jen přepíná, která je vidět. */
+body{background:#2b3235;min-height:100vh;overflow-x:auto;display:flex;justify-content:center;align-items:center;font-family:'Atkinson Hyperlegible',sans-serif;margin:0;padding:24px 0 40px}
+body>div{position:relative!important;width:390px!important;height:844px!important;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px #0008;flex-shrink:0}
+body>div>div{left:0!important;top:0!important;display:none!important;overflow-y:auto!important;scrollbar-width:none}
+body>div>div::-webkit-scrollbar{display:none}
+body>div>div.active{display:flex!important}
+.hot{cursor:pointer}
+
+/* Spodní lišta zůstává dole, i když je obsah delší (víc vycházek v Moje vycházky). */
+[data-pencil-name="Spodní lišta"]{position:sticky!important;bottom:0;box-sizing:border-box!important}
+
+/* Rozbalovací sekce na detailu vycházky */
+[data-pencil-name="Sekce obsah"]{display:none!important}
+.open>[data-pencil-name="Sekce obsah"]{display:flex!important}
+.open [data-pencil-name="Chevron"]{transform:rotate(180deg)}
+[data-pencil-name="Sekce hlavička"],[data-pencil-name="Do kalendáře"],[data-pencil-name="Přepínač zapnuto"],[data-pencil-name="Volba"]{cursor:pointer}
+.off{justify-content:flex-start!important;background:#6b7a7e!important} /* vypnutý přepínač: kontrast aspoň 3 : 1 */
+
+/* Potvrzení po odhlášení, nahrání fotek a odeslání – skryté, dokud se něco nestane */
+[data-pencil-name="Potvrzení"]{display:none!important}
+[data-pencil-name="Potvrzení"].ukaz{display:flex!important}
+
+/* Hlášení jen pro ukázku (věci, které v prototypu nejsou) */
+#note{position:absolute;left:16px;right:16px;bottom:100px;z-index:50;display:none;flex-direction:column;gap:12px;padding:16px;border-radius:14px;background:#1f2a2e;color:#fff;box-shadow:0 8px 24px #0006;font-family:'Atkinson Hyperlegible',sans-serif}
+#note.ukaz{display:flex}
+#note p{margin:0;font-size:18px;line-height:1.35}
+#note b{color:#cfe6da}
+#note button{height:48px;border:0;border-radius:12px;background:#fff;color:#1f2a2e;font:700 18px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+
+/* 2. kolo */
+/* 04: „Přidat se“ zůstává dole na obrazovce (04b nic ukotveného nemá) */
+[data-pencil-name="Ukotvená akce"]{position:sticky!important;left:auto!important;top:auto!important;bottom:-16px!important;width:auto!important;align-self:stretch!important;margin:auto -20px -16px!important}
+/* změna času v detailu – jen když čeká na potvrzení */
+[data-pencil-name="Fact změna"]{display:none!important}
+[data-pencil-name="Fact změna"].ukaz{display:flex!important}
+/* filtry: vybraná volba, zapnutý filtr */
+[data-pencil-name="Volba"].vyb{background-color:#1f6b4f!important;outline-color:#1f6b4f!important}
+[data-pencil-name="Volba"].vyb [data-pencil-name="Label"]{color:#fff!important}
+[data-pencil-name="Volba"].vyb [data-pencil-name="Label"]::before{content:"✓ "}
+.aktivni [data-pencil-name="Icon"],.aktivni [data-pencil-name="Chevron"]{display:none!important}
+.aktivni [data-pencil-name="Label"]{font-weight:700!important;white-space:nowrap}
+/* hodnocení, fotky, sdílení */
+[data-pencil-name="Štítek"].vyb{background-color:#e3ece6!important;outline:2px solid #1f6b4f!important}
+[data-pencil-name="Štítek"].vyb [data-pencil-name="Label"]{color:#1f6b4f!important}
+[data-pencil-name="Štítek"].vyb [data-pencil-name="Label"]::before{content:"✓ "}
+[data-pencil-id="hxvVB"] [data-pencil-name="Fajfka"]{display:none!important}
+[data-pencil-id="hxvVB"] .vyb>[data-pencil-name="Fajfka"]{display:flex!important}
+[data-pencil-name="Vybraná fotka"].vyb{outline:4px solid #1f6b4f;outline-offset:-4px}
+[data-pencil-id="NmjE7"] [data-pencil-name="Kanály"] .vyb{background-color:#e3ece6!important;outline:2px solid #1f6b4f!important}
+[data-pencil-id="NmjE7"] [data-pencil-name="Kanály"] .vyb [data-pencil-name="Label"]::before{content:"✓ "}
+.neaktivni{cursor:default!important}
+[data-pencil-name="Mapa"],[data-pencil-name="Map image"]{cursor:pointer}
+
+/* 3. kolo */
+/* klávesnice: vidět, kde je fokus */
+[role=button]:focus-visible,[role=switch]:focus-visible{outline:3px solid #1f2a2e!important;outline-offset:3px!important}
+/* větší písmo (130 %): texty se zalomí, místo aby přetekly (export dává nowrap) */
+body>div>div [style*="white-space: nowrap"]{white-space:normal!important;min-width:0;overflow-wrap:break-word}
+[data-pencil-name="Spodní lišta"],[data-pencil-name^="Tab "]{height:auto!important;min-height:68px}
+/* profil: citát s čárou vlevo – export mu dá pevnou výšku a šířku bez čáry, proto přetékal */
+[data-pencil-name="Věra o sobě"]{box-sizing:border-box!important;width:auto!important;height:auto!important;align-self:stretch!important}
+/* spodní okna (filtry, pozvat, fotky, sdílení) sedí dole a rostou nahoru, když se text zvětší nebo přibude */
+[data-pencil-name="Panel"],[data-pencil-name="Panel Pozvat"]{top:auto!important;bottom:0!important;max-height:100%;overflow-y:auto!important;scrollbar-width:none}
+
+/* text jen pro čtečku obrazovky */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#hint{position:fixed;margin:0;bottom:12px;left:0;right:0;text-align:center;color:#cfd8d3;font-size:14px}
+
+/* Mobil a aplikace na ploše: celá obrazovka bez rámu, obsah mimo výřez a spodní lištu telefonu */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+@media (max-width:500px),(display-mode:standalone){
+  html,body{height:100%;overflow:hidden}
+  body{display:block;padding:0;background:#f6f1e7}
+  body>div{width:100%!important;height:100%!important;border-radius:0;box-shadow:none;background:#f6f1e7}
+  body>div>div{position:absolute!important;top:var(--st)!important;bottom:0!important;left:var(--sl)!important;right:var(--sr)!important;width:auto!important;height:auto!important}
+  #hint{display:none}
+  /* lišty a spodní okna končí nad spodní lištou telefonu */
+  [data-pencil-name="Spodní lišta"]{padding-bottom:calc(8px + var(--sb))!important}
+  [data-pencil-name="Ukotvená akce"]{padding-bottom:calc(18px + var(--sb))!important}
+  [data-pencil-name="Panel"],[data-pencil-name="Panel Pozvat"]{padding-bottom:calc(28px + var(--sb))!important}
+  body>div>div:not(:has([data-pencil-name="Spodní lišta"])):not(:has([data-pencil-name="Ukotvená akce"]))::after{content:"";flex:0 0 var(--sb)}
+  #note{bottom:calc(100px + var(--sb))}
+  body>div>div:has(>[data-pencil-name="Ztmavení"]){overflow:hidden!important}
+  [data-pencil-name="Zobrazit vycházky"]{padding:0 8px!important}
+  [data-pencil-name="Zobrazit vycházky"]>*{text-align:center!important}
+}
